@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="Viewport" content="Width=device-width, initial-scale=1.0">
+  <title>My Protfolio</title>
+
+  <style>
+    .darkMode {
+      background-color: black;
+      color: white;
+    }
+
+    .darkMode a {
+      color: lightblue;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="welcomeMessage">Welcome</h1>
+
+  <nav>
+    <a href="#about">About</a> |
+    <a href="#projects">Projects</a> |
+    <a href="#contact">Contact</a> |
+  </nav>
+
+  <br>
+  <label>
+    <input type="checkbox" id="darkModeToggle">
+    Dark Mode
+  </label>
+  <hr>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>Hello my name is Urzalla. I am a student at ECPI University studying web development.
+       I enjoy learning new technology skills and building websites.
+       My goal is to improve my programming and design abilities through hands-on projects.
+    </p>
+
+    <h3>My Skills</h3>
+    <ul id="skillsList"></ul>
+  </section>
+
+
+  <section id="featured">
+    <h2>Featured Content</h2>
+
+    <div id="universityResources">
+      <h3>University Resources</h3>
+      <a href="https://www.ecpi.edu/" target="_blank">
+        ECPI University
+      </a>
+    </div>
+
+    <br>
+   
+    <div id="personalProjects">
+      <h3>Personal Projects</h3>
+      <a href="https://github.com/urzraz2644/SDC355_Project1" target="_blank">
+        My GitHub Portfolio Project
+      </a>
+    </div>
+  </section>
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <a href="#">
+      <img src="https://via.placeholder.com/150" alt="Project 1">
+    </a>
+
+    <a href="#">
+      <img src="https://via.placeholder.com/150" alt"Project 2">
+    </a>
+
+    <a href="#">
+      <img src="https://via.placeholder.com/150" alt"Project 3">
+    </a>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+
+    <form>
+      <label>Name:</label><br>
+      <input type="text" id="contactName"><br><br>
+
+      <label>Email:</label><br>
+      <input type="email"><br><br>
+
+      <label>Subject:</label><br>
+      <input type="text"><br><br>
+
+      <label>Message:</label><br>
+      <textarea rows="5" cols="30"></textarea><br><br>
+
+      <button type="submit" id="submitButton">Submit</button>
+    </form>
+  </section>
+
+  <script>
+
+    // Ask for user's name
+    let userName = prompt("Please enter your name:");
+
+    // Display personalized welcome message
+    document.getElementById("welcomeMessage").innerHTML = 
+      "Welcome, " + userName + "!";
+
+      // --------------------------------------------------------
+      // Conditional Logic
+      // --------------------------------------------------------
+
+      let projectCount = 3;
+
+      if (projectCount < 3) {
+        document.getElementById("universityResources").style.display = "block";
+        document.getElementById("personalProjects").style.display = "block";
+      }
+      else {
+        document.getElementById("universityResources").style.display = "none";
+        document.getElementById("personalProjects").style.display = "block";
+      }
+
+      // --------------------------------------------------------
+      // Loop for Skills
+      // --------------------------------------------------------
+
+      let skills = [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Git",
+        "GitHub"
+      ];
+
+      let skillsList = document.getElementById("skillsList");
+
+      for (let i = 0; i < skills.length; i++) {
+
+        let item = document.createElement("li");
+        item.textContent = skills[i];
+        skillsList.appendChild(item);
+      
+      }
+
+      // ------------------------------------------------------
+      // Dark Mode
+      // ------------------------------------------------------
+
+      document.getElementById("darkModeToggle").addEventListener("change", function () {
+        document.body.classList.toggle("darkMode");
+      
+      });
+
+
+      // ------------------------------------------------------
+      // Contact Form
+      // ------------------------------------------------------
+      
+      document.getElementById("submitButton").addEventListener("click", function(event){
+        event.preventDefault();
+        let contactName = document.getElementById("contactName").value;
+        alert("Thank you, " + contactName + "! Your message has been sent.");
+
+      });
+      
+  </script>
+</body>
+</html>
