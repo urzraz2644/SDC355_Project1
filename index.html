@@ -83,7 +83,7 @@
   <section id="contact">
     <h2>Contact</h2>
 
-    <form>
+    <form id="contactForm">
       <label>Name:</label><br>
       <input type="text" id="contactName"><br><br>
 
@@ -102,71 +102,97 @@
 
   <script>
 
-    // Ask for user's name
+    // Ask for user's name and display a personalized greeting
     let userName = prompt("Please enter your name:");
 
-    // Display personalized welcome message
-    document.getElementById("welcomeMessage").innerHTML = 
+    if (userName === null || userName.trim() === "") {
+      userName = "Visitor";
+
+    }
+    
+    document.getElementById("welcomeMessage").textContent = 
       "Welcome, " + userName + "!";
 
-      // --------------------------------------------------------
-      // Conditional Logic
-      // --------------------------------------------------------
+    // Conditional Logic for featured content
+    let projectCount = 3;
 
-      let projectCount = 3;
+    if (projectCount < 3) {
+      document.getElementById("universityResources").style.display = "block";
+      document.getElementById("personalProjects").style.display = "block";
+    } else {
+      document.getElementById("universityResources").style.display = "none";
+      document.getElementById("personalProjects").style.display = "block";
+    }
 
-      if (projectCount < 3) {
-        document.getElementById("universityResources").style.display = "block";
-        document.getElementById("personalProjects").style.display = "block";
-      }
-      else {
-        document.getElementById("universityResources").style.display = "none";
-        document.getElementById("personalProjects").style.display = "block";
-      }
-
-      // --------------------------------------------------------
-      // Loop for Skills
-      // --------------------------------------------------------
-
-      let skills = [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Git",
-        "GitHub"
-      ];
+    // Create the skills list dynamically
+    let skills = [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "GitHub"
+    ];
 
       let skillsList = document.getElementById("skillsList");
 
       for (let i = 0; i < skills.length; i++) {
-
         let item = document.createElement("li");
         item.textContent = skills[i];
         skillsList.appendChild(item);
-      
       }
 
-      // ------------------------------------------------------
-      // Dark Mode
-      // ------------------------------------------------------
+      // Dynamically create and add a newe paragraph to the Projects section
+      let projectMessage = document.createElement("p");
+      projectMessage.textContent =
+        "My recenet portfolio project demonstrates HTML, CSS, JavaScript, Git, and GitHub skills.";
 
-      document.getElementById("darkModeToggle").addEventListener("change", function () {
-        document.body.classList.toggle("darkMode");
-      
-      });
+      document.getElementById("projects").appendChild(projectMessage);
+    
+      // Select and modify two existing page elements
+      let projectHeading = document.querySelector("#projects h2");
+      projectsHeading.textContent = "My JavaScript Projects";
+      projectHeading.style.color = "darkblue";
 
+      let aboutSection = document.getElementById("about");
+      aboutSection.style.border = "2px solid darkblue";
+      aboutSection.style.padding = "15px";
 
-      // ------------------------------------------------------
-      // Contact Form
-      // ------------------------------------------------------
-      
-      document.getElementById("submitButton").addEventListener("click", function(event){
+      // Turn dark mode on and off
+      document
+        .getElementById("darkModeToggle")
+        .addEventListener("change", function () {
+          document.body.classList.toggle("darkMode");
+        });
+
+      // Make the contact form interactive
+      let contactForm = document.getElementById("contactForm");
+
+      contactForm.addEventListener("submit", function (event) {
+        // Prevent the page from refreshing
         event.preventDefault();
-        let contactName = document.getElementById("contactName").value;
-        alert("Thank you, " + contactName + "! Your message has been sent.");
 
+        let contactName = document.getElementById("contactName").value.trim();
+
+        if (contactName === "") {
+          contactName = "Visitor";
+        }
+
+        // Create a message element dynamically
+        let statusMessage = document.createElement("p");
+        statusMessage.textContent = "Sending message...";
+        statusMessage.style.fontWeight = "bold";
+
+        contactForm.appendChild(statusMessage);
+
+        // Replace the loading message after 2.5 seconds
+        setTimeout(function () {
+          statusMessage.textContent =
+            "Message sent successfully! Thank you, " + contactName + ".";
+          statusMessage.style.color = "green";
+
+          contactForm.reset();
+        }, 2500);
       });
-      
   </script>
 </body>
 </html>
